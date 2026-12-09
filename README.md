@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/coldrazer/before-the-sign/actions/workflows/ci.yml"><img src="https://github.com/coldrazer/before-the-sign/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-104a38" alt="Apache-2.0 License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Demo--Only-104a38" alt="Demo-only license"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-104a38" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020-104a38" alt="Node.js 20 or newer">
   <img src="https://img.shields.io/badge/mode-offline%20first-c4542f" alt="Offline first">
@@ -187,7 +187,7 @@ before-the-sign/
 ├── .github/workflows/ci.yml       # GitHub Actions CI running node --test
 ├── CONTRIBUTING.md                # Contribution and rebuild workflow
 ├── .gitattributes                 # Enforces CRLF on Windows scripts and LF on web sources
-└── LICENSE                        # Apache License 2.0
+└── LICENSE                        # Demo-only license
 ```
 
 ---
@@ -233,4 +233,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for change conventions.
 
 ## License
 
-Code in this repository is licensed under the [Apache License 2.0](LICENSE). Bundled fonts remain under the SIL Open Font License 1.1.
+This version is available for **noncommercial evaluation and demonstration only**. Commercial lead generation, paid services, and production use require separate written permission. The [full license](LICENSE) covers project-owned material. Bundled fonts retain their SIL Open Font License, and source records retain their original terms. Earlier Apache 2.0 grants remain in effect.

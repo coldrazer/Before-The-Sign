@@ -125,6 +125,7 @@ const snapshot = JSON.stringify({ asOf: '2026-12-08', rows: json('permits.json')
 
 let html = read('index.template.html');
 const replacements = {
+  __DEMO_LICENSE__: fs.readFileSync(path.resolve(work, '../LICENSE'), 'utf8').trim().replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/\r?\n\r?\n/g, '</p><p>'),
   '/*__STYLE__*/': style,
   __BASEMAP__: parts.join(''),
   __SNAPSHOT__: snapshot,

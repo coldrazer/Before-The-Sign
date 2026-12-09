@@ -5,6 +5,8 @@ description: Search nine-county San Francisco Bay Area building-permit records, 
 
 # Bay Area permits
 
+This release is for noncommercial evaluation and demonstration only. See [LICENSE](LICENSE) for the permitted uses.
+
 Use the registered `bay_area_permits` tool when available. In a Python-enabled sandbox, run `python scripts/agent_tool.py` relative to this skill directory and supply **one JSON object on stdin**. The bundled data works offline. Run the script to filter the data before bringing rows into context.
 
 - **Regional lookup**. Use `{"operation":"search","county":"Alameda","query":"Oakland","from_date":"2025-01-01","to_date":"2025-12-31","limit":5}`. Search matches a literal substring. Use the permit number alone for an exact-record lookup and confirm it against the returned number.
