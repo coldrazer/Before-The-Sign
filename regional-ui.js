@@ -18,8 +18,17 @@ for(const [key,[label,terms]] of Object.entries(types)){
 }
 byId("business").add(new Option("Unclassified","unclassified"));
 const tagsFor=(src,id)=>snapshot.businessTags[src+":"+id]||[];
+const words = text => normalize(text).match(/[\p{L}\p{N}]+/gu) || [];
+const searchIndex = new Map(snapshot.records.map(row => {
+  const [source] = row;
+  const tags = tagsFor(source, row[7]);
+  const typeWords = tags.flatMap(key => [types[key][0], ...types[key][1]]);
+  const fields = [...row, sourceNames[source], ...typeWords];
+  return [row, [...new Set(words(fields.join(" ")))]];
+}));
 function draw(){
   const term=normalize(byId("q").value), business=byId("business").value;
+  const queryWords = words(term);
   const pool=snapshot.records.filter(row=>{
     const [src,county]=row;
     if(byId("county").value && byId("county").value!==county)return false;
@@ -38,7 +47,8 @@ function draw(){
     const tags=tagsFor(row[0],row[7]);
     if(business==="unclassified" ? tags.length>0 : business && !tags.includes(business))return false;
     if(aliases.has(term))return tags.includes(aliases.get(term));
-    return normalize(row.slice(1).join(" ")).includes(term);
+    const recordWords = searchIndex.get(row);
+    return queryWords.every(word => recordWords.some(candidate => candidate.startsWith(word)));
   });
   const pages=Math.max(1,Math.ceil(results.length/pageSize));
   page=Math.max(0,Math.min(page,pages-1));
@@ -50,14 +60,14 @@ function draw(){
     const tags=tagsFor(src,id);
     if(tags.length){
       const tag=document.createElement("small");
-      tag.className="business-label";tag.textContent=tags.map(key=>types[key][0]).join(" · ");cell.append(tag);
+      tag.className="business-label";tag.textContent=tags.map(key=>types[key][0]).join(" Â· ");cell.append(tag);
     }
     tr.insertCell().textContent=c;tr.insertCell().textContent=date;
     const link=document.createElement("a");link.textContent=number||sourceNames[src]+" record";
     link.href=src==="sf"?"https://data.sf.gov/resource/i98e-djp9.json?record_id="+encodeURIComponent(id):"https://publish.data.ca.gov/api/3/action/datastore_search?resource_id=fe505d9b-8c36-42ba-ba30-08bc4f34e022&filters="+encodeURIComponent(JSON.stringify({_id:Number(id)}));
     tr.insertCell().append(link);
   }
-  byId("position").textContent=results.length?"Page "+(page+1)+" of "+pages:"No matches · Try another type or a wider search";
+  byId("position").textContent=results.length?"Page "+(page+1)+" of "+pages:"No matches Â· Try another type or a wider search";
   byId("prev").disabled=page===0;byId("next").disabled=page+1>=pages;
 }
 for(const id of ["county","source","business","q"])byId(id).addEventListener("input",()=>{page=0;draw()});
