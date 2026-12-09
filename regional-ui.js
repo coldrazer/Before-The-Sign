@@ -17,19 +17,25 @@ for(const [key,[label,terms]] of Object.entries(types)){
   for(const name of [label,...terms]) aliases.set(normalize(name),key);
 }
 byId("business").add(new Option("Unclassified","unclassified"));
-const tagsFor=(src,id)=>snapshot.businessTags[src+":"+id]||[];
+let activeRecords = snapshot.records;
+let activeTags = snapshot.businessTags;
+const tagsFor=(src,id)=>activeTags[src+":"+id]||[];
 const words = text => normalize(text).match(/[\p{L}\p{N}]+/gu) || [];
-const searchIndex = new Map(snapshot.records.map(row => {
+function indexRecords(records) {
+  return new Map(records.map(row => {
   const [source] = row;
   const tags = tagsFor(source, row[7]);
   const typeWords = tags.flatMap(key => [types[key][0], ...types[key][1]]);
   const fields = [...row, sourceNames[source], ...typeWords];
   return [row, [...new Set(words(fields.join(" ")))]];
 }));
+}
+let searchIndex = indexRecords(activeRecords);
+let indexedMatches = null;
 function draw(){
   const term=normalize(byId("q").value), business=byId("business").value;
   const queryWords = words(term);
-  const pool=snapshot.records.filter(row=>{
+  const pool=activeRecords.filter(row=>{
     const [src,county]=row;
     if(byId("county").value && byId("county").value!==county)return false;
     if(byId("source").value && byId("source").value!==src)return false;
@@ -47,6 +53,7 @@ function draw(){
     const tags=tagsFor(row[0],row[7]);
     if(business==="unclassified" ? tags.length>0 : business && !tags.includes(business))return false;
     if(aliases.has(term))return tags.includes(aliases.get(term));
+    if(indexedMatches !== null)return indexedMatches.has(row[7]);
     const recordWords = searchIndex.get(row);
     return queryWords.every(word => recordWords.some(candidate => candidate.startsWith(word)));
   });

@@ -1,0 +1,16 @@
+{
+  "patterns": {
+    "cafe": "\\b(?:cafe(?!teria)\\b|coffee\\s*(?:shop|house|bar|counter)|espresso (?:bar|shop))",
+    "retail": "\\b(?:retail(?:er|ing)?|boutique|clothing (?:store|shop))\\b",
+    "tech": "\\b(?:(?:tech(?:nology)?|electronics?|computer|mobile phone|cell phone|smartphone)\\s+(?:retail(?:er)?|store|shop)|(?:retail (?:sales|store) (?:of|for) )electronics)\\b",
+    "restaurant": "\\b(?:restaurant|pizzeria|bistro|eatery|taqueria|diner)s?\\b",
+    "bakery": "\\b(?:bakery|bakeries|bake shop|patisserie)\\b",
+    "grocery": "\\b(?:grocery|supermarket|convenience store|food market)\\b",
+    "beauty": "\\b(?:salon|barber\\s*shop|hairdress(?:er|ing))\\b"
+  },
+  "remove": [
+    "\\b(?:change of use|change of occupancy|convert(?:ing)?|conversion of)\\s+(?:from\\s+)?[^.;]{1,110}?\\s+(?:in)?to\\s+",
+    "\\b[^.;]{1,100}?\\s+(?:converted|changed)\\s+(?:in)?to\\s+",
+    "\\b(?:former(?:ly)?|previously)\\s+[^.;,)]+"
+  ]
+}

@@ -236,3 +236,18 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for change conventions.
 ## License
 
 This version is available for **noncommercial evaluation and demonstration only**. Commercial lead generation, paid services, and production use require separate written permission. The [full license](LICENSE) covers project-owned material. Bundled fonts retain their SIL Open Font License, and source records retain their original terms. Earlier Apache 2.0 grants remain in effect.
+
+## Pull the last 90 days of San Francisco permits
+
+Select **Pull last 90 days of SF permits** to retrieve citywide building permits issued from 89 days ago through today in Pacific time. DataSF controls publication timing. Use **Back to Bay Area index** to return to the regional snapshot.
+
+GitHub Pages retrieves the city feed directly in the browser. For persistent storage, run the local SQLite service from the project root with Python 3.10+ and SQLite FTS5. On Windows install the Pacific time zone database first.
+
+    python -m pip install tzdata
+    python engine/city_server.py
+
+Open http://127.0.0.1:18765 and click the pull button. The service saves the complete window to ~/.before-the-sign/city.sqlite and restores it on reload. Pass --db PATH or --port PORT to override the defaults. A failed refresh preserves the previous index. SQLite indexes the city record ID, issue date and searchable text.
+
+- GET /api/permits returns the saved window, or JSON null before the first pull.
+- GET /api/permits?q=coffee%20shop searches the full-text index by word prefix across permit numbers, addresses, descriptions and business types.
+- POST /api/permits/pull with the X-Permit-Pull header set to 1 refreshes the database.
