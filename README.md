@@ -20,7 +20,7 @@
 
 ## Bay Area permit engine
 
-Open [the Bay Area permit index](https://coldrazer.github.io/before-the-sign/) online, or open **index.html** in a checkout to search the regional snapshot offline. Choose a county or source, search an address, city, or permit number, and follow the source record. The included public index has **8,766 source rows**: 8,461 California housing activity rows with issue dates in 2025 and 305 San Francisco DBI building-permit records issued December 1–8, 2026. The housing import includes 109 distinct reporting jurisdiction names across the nine counties.
+Open [the Bay Area permit index](https://coldrazer.github.io/Before-The-Sign/) online, or open **index.html** in a checkout to search the regional snapshot offline. Choose a county or source, search an address, city, or permit number, and follow the source record. The included public index has **8,766 source rows**: 8,461 California housing activity rows with issue dates in 2025 and 305 San Francisco DBI building-permit records issued December 1–8, 2026. The housing import includes 109 distinct reporting jurisdiction names across the nine counties.
 
 ![Regional permit index filtered to Alameda County](media/regional-index.jpg)
 
