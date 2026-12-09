@@ -1,6 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c32"><title>Before the Sign Goes Up · Café permit explorer</title>
-<style>/*__STYLE__*/</style></head><body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c32">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://data.sf.gov; base-uri 'none'; form-action 'none'">
+<title>Before the Sign Goes Up · Café permit explorer</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
 <svg class="defs" aria-hidden="true"><defs>
 <symbol id="store" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 2h5L7 9H2zm6.4 0h5.2l.8 7H8.6zM16 2h5l1 7h-5zM2 10.2h5v1.1a2.5 2.5 0 0 1-5 0zm6.6 0h6.8v1.1a3.4 2.8 0 0 1-6.8 0zm8.4 0h5v1.1a2.5 2.5 0 0 1-5 0zM3 15h8v7H3zm10 0h8v7h-8z"/></symbol>
 <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2 8-3 9h18c-1-1-3-3-3-9ZM10 20a2.4 2.4 0 0 0 4 0"/></symbol>
@@ -17,26 +25,33 @@
 <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </defs></svg>
 <header><div class="bar"><a href="#" class="brand" id="home"><svg aria-hidden="true"><use href="#store"/></svg>Before the Sign Goes Up</a>
-<nav aria-label="Workspace"><button id="explorer" aria-pressed="true">Permit explorer</button><button id="saved" aria-pressed="false">Saved leads <span id="savedCount"></span></button></nav>
-<button id="alertBtn" class="button outline"><svg class="icon"><use href="#bell"/></svg><span>Weekly alert</span><span class="activeDot" hidden></span></button></div></header>
-<main><section class="intro"><div><h1 id="title">Café permit explorer</h1><p id="subtitle">Find future café customers in San Francisco’s building permits.</p></div><div class="refreshBox"><button id="refreshBtn" class="button outline"><svg class="icon"><use href="#refresh"/></svg>Refresh data</button><span id="dataDate"></span></div></section>
-<div id="alertNotice" class="notice" hidden></div>
+<nav aria-label="Workspace"><button type="button" id="explorer" aria-pressed="true">Permit explorer</button><button type="button" id="saved" aria-pressed="false">Saved leads <span id="savedCount"></span></button></nav>
+<button type="button" id="alertBtn" class="button outline"><svg class="icon" aria-hidden="true"><use href="#bell"/></svg><span>Weekly alert</span><span class="activeDot" hidden></span></button></div></header>
+<main><section class="intro"><div><h1 id="title">Café permit explorer</h1><p id="subtitle">Find future café customers in San Francisco’s building permits.</p></div><div class="refreshBox"><button type="button" id="refreshBtn" class="button outline"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg>Refresh data</button><span id="dataDate"></span></div></section>
+<div id="alertNotice" class="notice" role="region" aria-label="Weekly alert" hidden></div>
 <div class="workspace"><aside aria-labelledby="listTitle">
 <div class="controls"><h2 id="listTitle">Permit leads</h2>
-<div id="tabs" class="tabs" aria-label="Classification"><button id="leadsTab" aria-pressed="true">Café leads <span></span></button><button id="excludedTab" aria-pressed="false">Excluded <span></span></button></div>
-<label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" id="query" aria-label="Search address, neighborhood, or permit" placeholder="Address, neighborhood, or permit"></label>
+<div id="tabs" class="tabs" aria-label="Classification"><button type="button" id="leadsTab" aria-pressed="true">Café leads <span></span></button><button type="button" id="excludedTab" aria-pressed="false">Excluded <span></span></button></div>
+<label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" aria-label="Search address, neighborhood, or permit" placeholder="Address, neighborhood, or permit"></label>
 <div class="period"><label for="period">Period</label><select id="period"><option value="90">Last 90 days</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></div>
-<div id="listMeta"></div></div><div id="list" aria-label="Permit results"></div></aside>
+<div id="listMeta" aria-live="polite" aria-atomic="true"></div></div><div id="list" aria-label="Permit results"></div></aside>
 <div class="right"><section class="map" aria-label="San Francisco permit map">
-<svg id="map" role="group" tabindex="0" aria-label="Interactive permit map. Use arrow keys to pan and plus or minus to zoom."><g aria-hidden="true">__BASEMAP__</g><g id="pins"></g></svg>
+<svg id="map" role="group" tabindex="0" aria-label="Interactive permit map. Use arrow keys to pan, and plus, minus, pinch, or Control/Command plus scroll to zoom."><g aria-hidden="true">__BASEMAP__</g><g id="pins"></g></svg>
 <div class="mapTag"><span class="mapDot"></span> San Francisco, CA</div>
-<div class="mapControls"><button id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg class="icon"><use href="#plus"/></svg></button><button id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg class="icon"><use href="#minus"/></svg></button><button id="resetMap" aria-label="Reset map view" title="Reset map view"><svg class="icon"><use href="#fit"/></svg></button></div>
-<div class="legend"><span><i></i><b id="legendType">Café lead</b></span><span><i></i>Selected</span></div>
-<a class="attribution" href="https://data.sf.gov/d/3psu-pn9h" target="_blank" rel="noopener">Map data · DataSF</a></section>
+<div class="mapControls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button><button type="button" id="resetMap" aria-label="Reset map view" title="Reset map view"><svg class="icon" aria-hidden="true"><use href="#fit"/></svg></button></div>
+<div class="legend"><span><i class="swatchMain"></i><b id="legendType">Café lead</b></span><span id="legendExcluded" hidden><i class="swatchExcluded"></i>Excluded</span><span><i class="swatchSelected"></i>Selected</span></div>
+<a class="attribution" href="https://data.sf.gov/d/3psu-pn9h" target="_blank" rel="noopener noreferrer">Map data · DataSF</a></section>
 <section id="detail" aria-label="Selected permit" tabindex="-1"></section></div></div>
-<footer><span><span class="sourceDot"></span> San Francisco Department of Building Inspection</span><span class="footerActions"><button id="replay" class="linkBtn" hidden>Replay demo snapshot</button><a href="https://data.sf.gov/d/i98e-djp9" target="_blank" rel="noopener">DataSF building permits ↗</a></span></footer>
+<footer><span><span class="sourceDot"></span> San Francisco Department of Building Inspection</span><span class="footerActions"><button type="button" id="replay" class="linkBtn" hidden>Replay demo snapshot</button><a href="https://data.sf.gov/d/i98e-djp9" target="_blank" rel="noopener noreferrer">DataSF building permits ↗</a></span></footer>
 </main>
-<dialog id="dialog" aria-labelledby="dialogTitle"><div class="modalbar"><span class="modalIcon"><svg class="icon"><use href="#bell"/></svg></span><button class="iconBtn" id="closeDialog" aria-label="Close weekly alert"><svg class="icon"><use href="#close"/></svg></button></div><h2 id="dialogTitle">Weekly café alert</h2><div id="alertBody"></div></dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="modalbar"><span class="modalIcon"><svg class="icon" aria-hidden="true"><use href="#bell"/></svg></span><button type="button" class="iconBtn" id="closeDialog" aria-label="Close weekly alert"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><h2 id="dialogTitle">Weekly café alert</h2><div id="alertBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="application/json" id="snapshot">__SNAPSHOT__</script>
-<script>/*__DATA__*/</script><script>/*__MAP__*/</script><script>/*__APP__*/</script></body></html>
+<script>(function () {
+'use strict';
+/*__DATA__*/
+/*__MAP__*/
+/*__APP__*/
+})();</script>
+</body>
+</html>
