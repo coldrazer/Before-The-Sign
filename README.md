@@ -18,6 +18,14 @@
 
 ---
 
+## Use the permit index in an agent
+
+The **Bay Area Permits** skill lets ChatGPT, Claude, and custom agent harnesses search the bundled index, check county and date coverage, and cite the source behind a San Francisco café lead. The offline runner requires Python 3.10 or later.
+
+[Download the installable skill ZIP](https://raw.githubusercontent.com/coldrazer/Before-The-Sign/main/skills/bay-area-permits.zip) · [Browse the skill source](skills/bay-area-permits/) · [Install or wire up a custom harness](skills/bay-area-permits/references/harness.md)
+
+Try asking: “Find the café permit for 4138 3rd Street, quote the evidence, and link to the city record.”
+
 ## Bay Area permit engine
 
 Open [the Bay Area permit index](https://coldrazer.github.io/Before-The-Sign/) online, or open **index.html** in a checkout to search the regional snapshot offline. Choose a county or source, search an address, city, or permit number, and follow the source record. The included public index has **8,766 source rows**: 8,461 California housing activity rows with issue dates in 2025 and 305 San Francisco DBI building-permit records issued December 1–8, 2026. The housing import includes 109 distinct reporting jurisdiction names across the nine counties.
