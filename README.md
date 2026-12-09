@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="Before the Sign Goes Up — San Francisco Café Permit Explorer banner" width="100%">
+  <img src="media/bay-storefront.webp" alt="Before the Sign Goes Up — San Francisco Café Permit Explorer banner" width="100%">
 </p>
 
 <h1 align="center">Before the Sign Goes Up</h1>
 
 <p align="center">
-  An offline-ready, single-file San Francisco building-permit explorer that surfaces upcoming café, coffee shop, and coffee counter openings before launch.
+  A searchable nine-county Bay Area permit index and an offline café-opening map for San Francisco.
 </p>
 
 <p align="center">
@@ -18,7 +18,40 @@
 
 ---
 
-## Overview
+## Bay Area permit engine
+
+Open [the Bay Area permit index](https://coldrazer.github.io/before-the-sign/) online, or open **index.html** in a checkout to search the regional snapshot offline. Choose a county or source, search an address, city, or permit number, and follow the source record. The included public index has **8,766 source rows**: 8,461 California housing activity rows with issue dates in 2025 and 305 San Francisco DBI building-permit records issued December 1–8, 2026. The housing import includes 109 distinct reporting jurisdiction names across the nine counties.
+
+![Regional permit index filtered to Alameda County](media/regional-index.jpg)
+
+| Feed | Geography | What a row represents |
+| --- | --- | --- |
+| California HCD Table A2 | Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano, Sonoma | An annual housing activity row reporting issued permits. A row can represent several permits. |
+| San Francisco DBI | City and County of San Francisco | An issued building-permit address record. The engine includes every description in the requested date window. |
+| Shovels API v2 | Queries each of the nine California counties | A provider building-permit record. Includes available commercial and residential categories. Requires an account and API key. |
+
+Coverage depends on the publisher, reporting lag, and the requested period. Different feeds may describe the same project. They keep separate identities and counts. Annual housing reports omit commercial-only activity. Check the issuing agency for definitive status. [HCD catalog](https://data.ca.gov/@california-department-of-housing-and-community-development/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year) · [DataSF](https://data.sf.gov/d/i98e-djp9) · [Shovels coverage](https://www.shovels.ai/coverage)
+
+### Collect and search
+
+Use Python 3.10+ from the repository root. The engine uses the standard library and writes a local SQLite database. The default housing sync visits all nine counties.
+
+```sh
+python engine/permits.py sync --from 2025-01-01 --to 2025-12-31
+python engine/permits.py sync --source sf --from 2026-12-01 --to 2026-12-08
+python engine/permits.py search --county Alameda Oakland
+python engine/permits.py coverage
+python engine/export.py bay-permits.sqlite regional-data.js
+```
+
+Set `SHOVELS_API_KEY` in your local environment to query the broader provider feed. Then run `python engine/permits.py sync --source regional --from 2026-12-01 --to 2026-12-08`. Provider usage may count against your plan. The connector follows pagination without a café keyword or status filter. Date windows use each publisher’s semantics. Public feeds use issue dates; Shovels applies its documented permit interval filters.
+
+Search writes newline-delimited JSON. Add `--source` or `--county` to narrow it, or omit the search text to export every indexed row. Place `--db PATH` **before** the command to select another database. Syncs upsert per source/county ID and retain history. A failed county rolls back its partial writes and appears in `coverage`; the run exits nonzero. The static export contains public-feed fields only. Provider credentials and licensed records stay on the machine.
+
+Run `python -m unittest discover -s engine` for connector tests. Live housing and DBI imports were verified. The commercial connector was tested against the published v2 contract and paginated fixtures; a live check requires your key.
+
+
+## San Francisco café explorer
 
 Wholesale coffee roasters, pastry suppliers, and equipment vendors win accounts when they reach new operators during build-out—not weeks after grand opening. **Before the Sign Goes Up** turns public [San Francisco Department of Building Inspection](https://data.sf.gov/d/i98e-djp9) permit descriptions into an interactive map and shortlist packaged inside a single portable HTML file (`Before the Sign Goes Up.html`, ~1 MB) with embedded SVG cartography, bundled typography, transparent rule-based classification, and zero backend infrastructure.
 
@@ -28,7 +61,7 @@ Wholesale coffee roasters, pastry suppliers, and equipment vendors win accounts 
 
 ---
 
-## Screenshots
+## Café explorer screenshots
 
 ### Café permit explorer
 Interactive vector basemap of San Francisco with ranked café leads, period/text filters (including exact permit-number promotion), quoted classification evidence, expandable city details, and direct DataSF record links.

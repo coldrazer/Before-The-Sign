@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const work = path.dirname(fileURLToPath(import.meta.url));
 const out = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(work, '../outputs');
-const read = name => fs.readFileSync(path.join(work, name), 'utf8');
+const read = name => fs.readFileSync(path.join(work, name), 'utf8').replaceAll('\r\n', '\n');
 const json = name => JSON.parse(read(name));
 const project = ([lng, lat]) => [(lng + 122.53) * 6100, (37.822 - lat) * 7718];
 const fmt = n => String(Math.round(n * 10) / 10);
