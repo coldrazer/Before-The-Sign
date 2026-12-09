@@ -28,7 +28,9 @@ Try asking: “Find the café permit for 4138 3rd Street, quote the evidence, an
 
 ## Bay Area permit engine
 
-Open [the Bay Area permit index](https://coldrazer.github.io/Before-The-Sign/) online, or open **index.html** in a checkout to search the regional snapshot offline. Choose a county or source, search an address, city, or permit number, and follow the source record. The included public index has **8,766 source rows**: 8,461 California housing activity rows with issue dates in 2025 and 305 San Francisco DBI building-permit records issued December 1–8, 2026. The housing import includes 109 distinct reporting jurisdiction names across the nine counties.
+Open [the Bay Area permit index](https://coldrazer.github.io/Before-The-Sign/) online, or open **index.html** in a checkout to search the regional snapshot offline. Filter by business type, county, or source, search an address, city, or permit number, and follow the source record. The included public index has **8,766 source rows**: 8,461 California housing activity rows with issue dates in 2025 and 305 San Francisco DBI building-permit records issued December 1–8, 2026. The housing import includes 109 distinct reporting jurisdiction names across the nine counties.
+
+Type “cafes,” “coffee shops,” or “tech stores” in the search box, or use the Business type menu alongside an address or city. Labels describe a use mentioned in the permit and can include renovations. Unclassified contains records without a recognized use. A category can have zero matches in the published period.
 
 ![Regional permit index filtered to Alameda County](media/regional-index.jpg)
 
