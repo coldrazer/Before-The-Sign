@@ -1,0 +1,72 @@
+BEFORE THE SIGN GOES UP
+
+Open “Before the Sign Goes Up.html” in Chrome or Edge. The map, fonts,
+permit evidence, and demo data are inside that file. You can present
+offline. Live refresh and links to city records use the internet.
+
+THE 90-SECOND DEMO
+
+0–15 seconds
+“I sell coffee beans to cafés. Which storefronts should I visit before
+the sign goes up?” Show the eight matching addresses on the map.
+
+15–40 seconds
+Select 4138 3rd St in Bayview. Read the permit excerpt aloud. The city
+describes a new café in a vacant commercial space. Expand “Permit evidence
+and details” to show the full description, permit number, and city status.
+“View city record” opens the original DataSF record in JSON.
+
+40–60 seconds
+Click “Excluded.” The explorer selects 1192 Geneva Ave. Its record mentions
+a restaurant because it is being converted into a pet grooming shop.
+The permit describes the direction of the change.
+
+60–90 seconds
+Return to “Café leads.” Bookmark 4138 3rd St and open “Saved leads.”
+Click “Weekly alert,” then “Save weekly alert.” Your first check compares
+newly matched addresses against the addresses already on file.
+
+To replay after a live refresh, click “Replay demo snapshot” in the footer.
+The snapshot covers September 10 through December 8, 2026. Browser bookmarks
+survive a replay. You can remove a saved address with its bookmark button.
+
+HOW THE DATA WORKS
+
+Refresh data requests 90 days of issued building-permit records from the
+City and County of San Francisco. It searches descriptions containing café,
+cafe, coffee, bakery, or restaurant. Local rules look for a new public café,
+a conversion, or the addition of coffee service. The rules screen out repairs,
+closed permits, office amenities, and changes away from food service.
+The rules can miss openings when the description is incomplete. A permit
+supports a sales lead. Confirm the tenant and opening date before outreach.
+
+The demo contains 54 candidate permit/address records and eight matching
+addresses. Permits at the same address are grouped within each classification.
+An address can have several permits. Open the evidence panel to see them.
+Date filters use the end of the current data window. Saved leads persist in
+the same browser profile on the same device and file path.
+
+WEEKLY CHECKS
+
+The in-app alert checks every seven days while the explorer is open and
+catches up when you return. New addresses appear above the map. “Check now”
+runs it on demand. “Calendar reminder” downloads a recurring calendar event.
+
+For an unattended Windows launch, open “Weekly alerts.cmd” and choose 1.
+Windows will open the explorer in your default browser on Mondays at 9 AM
+local time when you are signed in. Use the same default browser for bookmarks
+and alert history. Keep the HTML file in this folder after enabling the task.
+Choose 2 to run a check immediately or 3 to remove the Windows schedule.
+The in-app alert and Windows schedule have separate controls.
+
+SOURCE AND DATA
+
+Editable source and build inputs are in “Source.zip.” Extract it, open a
+terminal in the extracted folder, and run “node build.mjs ./build” with
+Node.js 20 or newer. The build uses the included assets and standard library.
+
+DataSF building permits     https://data.sf.gov/d/i98e-djp9
+Street centerlines          https://data.sf.gov/d/3psu-pn9h
+Analysis neighborhoods      https://data.sf.gov/d/j2bu-swwd
+Recreation and park sites   https://data.sf.gov/d/gtr9-ntp6
+Typefaces                   DM Sans and DM Serif Text, SIL Open Font License
