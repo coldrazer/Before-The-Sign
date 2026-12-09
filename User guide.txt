@@ -1,34 +1,30 @@
 BEFORE THE SIGN GOES UP
 
 Open “Before the Sign Goes Up.html” in Chrome or Edge. The map, fonts,
-permit evidence, and demo data are inside that file. You can present
-offline. Live refresh and links to city records use the internet.
+permit evidence, and bundled data are inside that file, so the explorer
+works fully offline. Live refresh and links to city records use the internet.
 
-THE 90-SECOND DEMO
+GETTING STARTED
 
-0–15 seconds
-“I sell coffee beans to cafés. Which storefronts should I visit before
-the sign goes up?” Show the eight matching addresses on the map.
+The explorer opens on the bundled snapshot: eight matching café addresses
+mapped across San Francisco. Select 4138 3rd St in Bayview to inspect a
+lead. The city describes a new café in a vacant commercial space. Expand
+“Permit evidence and details” to see the full description, permit number,
+and city status. “View city record” opens the original DataSF record in JSON.
 
-15–40 seconds
-Select 4138 3rd St in Bayview. Read the permit excerpt aloud. The city
-describes a new café in a vacant commercial space. Expand “Permit evidence
-and details” to show the full description, permit number, and city status.
-“View city record” opens the original DataSF record in JSON.
+Click “Excluded” to review screened-out permits. The explorer selects
+1192 Geneva Ave, whose record mentions a restaurant because the space is
+being converted into a pet grooming shop. The permit describes the
+direction of the change, and the classification follows that direction.
 
-40–60 seconds
-Click “Excluded.” The explorer selects 1192 Geneva Ave. Its record mentions
-a restaurant because it is being converted into a pet grooming shop.
-The permit describes the direction of the change.
+Return to “Café leads” to build a shortlist. Bookmark 4138 3rd St and open
+“Saved leads.” Click “Weekly alert,” then “Save weekly alert.” The first
+check compares newly matched addresses against the addresses already on file.
 
-60–90 seconds
-Return to “Café leads.” Bookmark 4138 3rd St and open “Saved leads.”
-Click “Weekly alert,” then “Save weekly alert.” Your first check compares
-newly matched addresses against the addresses already on file.
-
-To replay after a live refresh, click “Replay demo snapshot” in the footer.
-The snapshot covers September 10 through December 8, 2026. Browser bookmarks
-survive a replay. You can remove a saved address with its bookmark button.
+After a live refresh, click “Restore bundled snapshot” in the footer to
+return to the bundled dataset. The snapshot covers September 10 through
+December 8, 2026. Saved leads survive the restore. Remove a saved address
+with its bookmark button.
 
 HOW THE DATA WORKS
 
@@ -42,12 +38,13 @@ flagged excluded permit, the detail panel notes it for review. The rules can
 miss openings when the description is incomplete. A permit supports a sales
 lead. Confirm the tenant and opening date before outreach.
 
-The demo contains 54 candidate permit/address records and eight matching
-addresses. Permits at the same address are grouped within each classification.
-An address can have several permits. Open the evidence panel to see them.
-Date filters use the end of the current data window. Saved leads persist in
-the same browser profile on the same device (in Chrome and Edge, local file://
-pages share browser local storage; other browsers may scope it per file path).
+The bundled snapshot contains 54 candidate permit records grouped into eight
+matching addresses. Permits at the same address are grouped within each
+classification. An address can have several permits. Open the evidence panel
+to see them. Date filters use the end of the current data window. Saved leads
+persist in the same browser profile on the same device (in Chrome and Edge,
+local file:// pages share browser local storage; other browsers may scope it
+per file path).
 
 WEEKLY CHECKS
 

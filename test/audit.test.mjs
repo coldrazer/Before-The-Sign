@@ -46,7 +46,7 @@ function loadFoldIcsLine() {
   return ctx.foldIcsLine;
 }
 
-test('bundled demo snapshot matches documented counts and key entries', () => {
+test('bundled snapshot matches documented counts and key entries', () => {
   const { groupRecords } = loadPermits();
   assert.equal(snapshotRows.length, 54);
   const groups = groupRecords(snapshotRows);

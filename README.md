@@ -63,7 +63,7 @@ Every screened-out permit remains inspectable alongside the reason it was exclud
 
 | Area | Details |
 | --- | --- |
-| **Portable single-file app** | Map layers, neighborhood labels, `DM Sans` / `DM Serif Text` WOFF2 fonts, OFL license headers, JS/CSS, and the demo snapshot compile into [Before the Sign Goes Up.html](Before%20the%20Sign%20Goes%20Up.html). |
+| **Portable single-file app** | Map layers, neighborhood labels, `DM Sans` / `DM Serif Text` WOFF2 fonts, OFL license headers, JS/CSS, and the bundled snapshot compile into [Before the Sign Goes Up.html](Before%20the%20Sign%20Goes%20Up.html). |
 | **Interactive SVG map** | Pan via pointer drag or arrow keys; zoom via buttons, `+`/`-`, two-finger pinch, or `Ctrl`/`Cmd` + scroll. Preserves pan/zoom on viewport resize, ignores out-of-county outlier coordinates, fans out co-located pins, and avoids pin-over-label collisions. |
 | **Explainable classification** | Extracts the sentence behind each decision, separates unit/suite identifiers when reported by DataSF, handles negation and word boundaries, filters inactive/unissued/completed statuses, and flags active leads that share an address with a conflicting excluded permit. |
 | **Search & time windows** | Filter by address, neighborhood, permit number (exact matches surface the matching permit first), or description keywords across the last **90**, **30**, or **7** days relative to the active snapshot window (`America/Los_Angeles`). |
@@ -78,8 +78,8 @@ Every screened-out permit remains inspectable alongside the reason it was exclud
 ### Explore immediately (macOS, Windows, Linux)
 1. Clone or download this repository.
 2. Open **`Before the Sign Goes Up.html`** in Chrome or Edge.
-3. Browse the bundled December 8, 2026 demo snapshot offline, or click **Refresh data** to query the latest 90 days from DataSF.
-4. After a live refresh, click **Replay demo snapshot** in the footer (or open `#demo`) to return to the bundled dataset without losing saved leads.
+3. Browse the bundled December 8, 2026 snapshot offline, or click **Refresh data** to query the latest 90 days from DataSF.
+4. After a live refresh, click **Restore bundled snapshot** in the footer (or open `#snapshot`) to return to the bundled dataset without losing saved leads.
 
 ### Optional Windows weekly schedule
 Run **`Weekly alerts.cmd`** on Windows to manage a limited-privilege Monday 9:00 AM scheduled task for the current user:
@@ -93,15 +93,6 @@ The Windows schedule keeps its own check baseline (`before-sign:v1:scheduled`) s
 > **Downloaded from a browser?** Windows applies a Mark-of-the-Web tag to downloaded scripts, which causes PowerShell's `RemoteSigned` policy to block unsigned `support\weekly-task.ps1`. Right-click the downloaded archive (or `support\weekly-task.ps1`), choose **Properties**, check **Unblock**, click **OK**, and re-run `Weekly alerts.cmd`.
 
 ---
-
-## 90-Second Demo Walkthrough
-
-The bundled snapshot supports a repeatable offline walkthrough (full speaker script in [Demo guide.txt](Demo%20guide.txt)):
-
-1. **0–15s — Overview:** Show the 8 matched café leads mapped across San Francisco (`Sep 10 – Dec 8, 2026`).
-2. **15–40s — Active lead evidence:** Inspect **`4138 3rd St`** in Bayview (`New café`), expand **Permit evidence and details** for the full description and status, and point out **View city record** (opens the raw DataSF JSON record).
-3. **40–60s — Directional exclusion:** Switch to **Excluded** — **`1192 Geneva Ave`** highlights automatically (`Change away from food service`: restaurant converting into a pet grooming shop).
-4. **60–90s — Shortlist & monitoring:** Return to **Café leads**, bookmark `4138 3rd St`, open **Saved leads**, then open **Weekly alert → Save weekly alert**.
 
 ---
 
@@ -130,7 +121,7 @@ When refreshing live data, [src/permits.js](src/permits.js) queries DataSF for r
 ```text
 before-the-sign/
 ├── Before the Sign Goes Up.html   # Compiled standalone offline explorer (tracked for zero-build use)
-├── Demo guide.txt                 # 90-second offline walkthrough and operator notes
+├── User guide.txt                 # Operator guide and feature walkthrough
 ├── Weekly alerts.cmd              # Interactive Windows launcher for weekly checks (CRLF)
 ├── support/
 │   └── weekly-task.ps1            # Windows Task Scheduler helper (CRLF)

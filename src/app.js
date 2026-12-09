@@ -90,7 +90,7 @@ let refreshJob = null;
 let pendingAlertCheck = false;
 let pendingScheduledCheck = false;
 let retryAfter = 0;
-let demoPinned = false;
+let snapshotPinned = false;
 let alertPersistent = true;
 let lastSavedPersistOK = true;
 let cityGroups = groupRecords(data.rows);
@@ -199,8 +199,8 @@ function render(fit = false, reveal = false) {
   );
   visible = savedView ? matches : matches.filter(g => g.lead === (type === 'lead'));
   if (!visible.some(g => g.id === selected)) {
-    const demo = !savedView && data === bundle ? visible.find(g => (type === 'lead' ? '4138 3rd St' : '1192 Geneva Ave') === g.name) : null;
-    selected = (demo || visible[0])?.id || '';
+    const featured = !savedView && data === bundle ? visible.find(g => (type === 'lead' ? '4138 3rd St' : '1192 Geneva Ave') === g.name) : null;
+    selected = (featured || visible[0])?.id || '';
   }
   const current = visible.find(g => g.id === selected);
   const savedTotal = Object.keys(saved).length;
@@ -259,7 +259,7 @@ function render(fit = false, reveal = false) {
       '</strong>' +
       (savedView && !savedTotal ? 'Bookmark a café lead to keep it here.' : 'Try another search or a wider period.') +
       '</div>';
-  $('dataDate').textContent = (data === bundle ? 'Demo snapshot' : 'City data checked') + ' · ' + shortDate(data.asOf, true);
+  $('dataDate').textContent = (data === bundle ? 'Bundled snapshot' : 'City data checked') + ' · ' + shortDate(data.asOf, true);
   $('replay').hidden = data === bundle;
   const hasLeads = visible.some(g => g.lead);
   const hasExcluded = visible.some(g => !g.lead);
@@ -492,7 +492,7 @@ async function refresh({ alertCheck = false, scheduledCheck = false } = {}) {
     try {
       const asOf = sfToday();
       const rows = await fetchRecent(asOf);
-      demoPinned = false;
+      snapshotPinned = false;
       setDataset({ rows, asOf });
       if (!write('data', data)) remove('data');
       const runAlert = Boolean(alertPref && (pendingAlertCheck || alertPref.due <= asOf));
@@ -520,7 +520,7 @@ async function refresh({ alertCheck = false, scheduledCheck = false } = {}) {
 }
 $('refreshBtn').onclick = () => refresh();
 function replay() {
-  demoPinned = true;
+  snapshotPinned = true;
   setDataset(bundle);
   type = 'lead';
   period = 90;
@@ -531,7 +531,7 @@ $('replay').onclick = replay;
 function renderAlertNotice() {
   $('alertBtn').querySelector('.activeDot').hidden = !alertPref;
   const unread = [...new Set([...(alertPref?.unread || []), ...(scheduledPref?.unread || [])])];
-  const groups = demoPinned ? [] : cityGroups.filter(g => g.lead && unread.includes(g.key));
+  const groups = snapshotPinned ? [] : cityGroups.filter(g => g.lead && unread.includes(g.key));
   const notice = $('alertNotice');
   notice.hidden = !groups.length;
   if (!groups.length) {
@@ -682,12 +682,12 @@ $('dialog').addEventListener('click', e => {
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('dialog').close();
 });
 function checkDue() {
-  if (!demoPinned && alertPref && alertPref.due <= sfToday() && !document.hidden && !refreshJob && Date.now() >= retryAfter) {
+  if (!snapshotPinned && alertPref && alertPref.due <= sfToday() && !document.hidden && !refreshJob && Date.now() >= retryAfter) {
     refresh({ alertCheck: true });
   }
 }
 function handleHash() {
-  if (location.hash === '#demo') {
+  if (location.hash === '#snapshot') {
     replay();
     return;
   }
@@ -697,7 +697,7 @@ function handleHash() {
   } catch {}
   refresh({ alertCheck: Boolean(alertPref), scheduledCheck: !alertPref });
 }
-if (location.hash === '#demo') {
+if (location.hash === '#snapshot') {
   replay();
 } else {
   render(true);
@@ -706,7 +706,7 @@ if (location.hash === '#demo') {
 checkDue();
 window.addEventListener('hashchange', handleHash);
 window.addEventListener('storage', e => {
-  if ((!e.key || e.key === PREFIX + 'data') && !demoPinned) {
+  if ((!e.key || e.key === PREFIX + 'data') && !snapshotPinned) {
     setDataset(loadCache() || bundle);
     render();
   }
