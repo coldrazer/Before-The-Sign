@@ -232,15 +232,17 @@ A permit says what is being built. It rarely says who is moving in. The engine c
 Run the city server with a token set and the enrichment endpoint answers per permit:
 
 ```
-BRIGHTDATA_API_TOKEN=... python3 engine/city_server.py
+BRIGHTDATA_API_TOKEN=... BRIGHTDATA_SERP_ZONE=... python3 engine/city_server.py
 curl "http://127.0.0.1:18765/api/enrich?id=<permit id>"
 ```
 
 Or try it from the command line:
 
 ```
-BRIGHTDATA_API_TOKEN=... python3 engine/brightdata.py "403 Irving St" "San Francisco"
+BRIGHTDATA_API_TOKEN=... BRIGHTDATA_SERP_ZONE=... python3 engine/brightdata.py "403 Irving St" "San Francisco"
 ```
+
+Calls go to the Bright Data request API with a named zone: a SERP zone for search, named by BRIGHTDATA_SERP_ZONE, and a Web Unlocker zone for page fetches, named by BRIGHTDATA_UNLOCKER_ZONE. BRIGHTDATA_ZONE serves as a shared fallback for both.
 
 With no token set, nothing breaks. The endpoint reports that enrichment is off and the permit index works exactly as before. The token is read from the environment only; it is never written to the repo or the database. The same Bright Data scrape call also reaches permit portals that publish no open data feed, which is how coverage can grow to cities the open data pulls cannot see.
 
