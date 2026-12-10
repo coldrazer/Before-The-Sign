@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
+import brightdata
 from business_types import TYPES, classify
 from permits import san_francisco
 
@@ -23,6 +24,7 @@ CREATE TABLE IF NOT EXISTS permits(
 CREATE INDEX IF NOT EXISTS issued_idx ON permits(issued DESC,id);
 CREATE VIRTUAL TABLE IF NOT EXISTS permit_search USING fts5(terms);
 CREATE TABLE IF NOT EXISTS coverage(slot INTEGER PRIMARY KEY, start TEXT, end TEXT);
+CREATE TABLE IF NOT EXISTS enrichment(id TEXT PRIMARY KEY, payload TEXT NOT NULL, fetched TEXT NOT NULL);
 """
 
 
@@ -74,8 +76,37 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def enrich(self, permit_id):
+        with sqlite3.connect(self.server.database) as db:
+            row = db.execute("SELECT payload FROM enrichment WHERE id=?",
+                             (permit_id,)).fetchone()
+            if row:
+                return 200, json.loads(row[0])
+            permit = db.execute(
+                "SELECT address,description FROM permits WHERE id=?",
+                (permit_id,)).fetchone()
+        if not permit:
+            return 404, {"error": "No permit with that id in the current index."}
+        if not brightdata.configured():
+            return 200, {"id": permit_id, "configured": False, "sources": [],
+                         "note": "Bright Data enrichment is off. Set "
+                                 "BRIGHTDATA_API_TOKEN to enable it."}
+        try:
+            data = brightdata.enrich(permit[0], CITY, permit[1] or "")
+        except brightdata.BrightDataError as exc:
+            return 502, {"error": str(exc)}
+        data.update(id=permit_id, configured=True)
+        with sqlite3.connect(self.server.database) as db:
+            db.execute("INSERT OR REPLACE INTO enrichment VALUES (?,?,?)",
+                       (permit_id, json.dumps(data),
+                        dt.datetime.now(dt.timezone.utc).isoformat()))
+        return 200, data
+
     def do_GET(self):
         url = urlsplit(self.path)
+        if url.path == "/api/enrich":
+            code, data = self.enrich(parse_qs(url.query).get("id", [""])[0])
+            return self.reply(code, data)
         if url.path == "/api/permits":
             with sqlite3.connect(self.server.database) as db:
                 db.execute("BEGIN")

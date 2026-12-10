@@ -223,6 +223,26 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for change conventions.
 | Analysis neighborhoods | DataSF — [`j2bu-swwd`](https://data.sf.gov/d/j2bu-swwd) |
 | Recreation & park sites | DataSF — [`gtr9-ntp6`](https://data.sf.gov/d/gtr9-ntp6) |
 | Typefaces | DM Sans ([license](src/dmsans-license.txt)) and DM Serif Text ([license](src/dmseriftext-license.txt)), SIL Open Font License 1.1 |
+| Live web enrichment | [Bright Data](https://brightdata.com) search and scrape endpoints, used only when an API token is configured |
+
+### Bright Data enrichment: who is moving in
+
+A permit says what is being built. It rarely says who is moving in. The engine can ask the live web, through Bright Data, what is already public about a permit address: a signed lease story, a help wanted post, a coming soon listing, a local news item. Each answer comes back as source links a person can judge, and results are cached in the local index so an address is only looked up once.
+
+Run the city server with a token set and the enrichment endpoint answers per permit:
+
+```
+BRIGHTDATA_API_TOKEN=... python3 engine/city_server.py
+curl "http://127.0.0.1:18765/api/enrich?id=<permit id>"
+```
+
+Or try it from the command line:
+
+```
+BRIGHTDATA_API_TOKEN=... python3 engine/brightdata.py "403 Irving St" "San Francisco"
+```
+
+With no token set, nothing breaks. The endpoint reports that enrichment is off and the permit index works exactly as before. The token is read from the environment only; it is never written to the repo or the database. The same Bright Data scrape call also reaches permit portals that publish no open data feed, which is how coverage can grow to cities the open data pulls cannot see.
 
 ---
 
